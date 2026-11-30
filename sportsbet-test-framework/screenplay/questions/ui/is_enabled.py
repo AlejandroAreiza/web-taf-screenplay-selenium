@@ -6,7 +6,7 @@ from screenplay.interfaces import Question
 from screenplay.ui import UIElement
 
 
-class IsEnabled(Question):
+class IsEnabled(Question[bool]):
     def __init__(self, element: UIElement) -> None:
         self.element = element
 

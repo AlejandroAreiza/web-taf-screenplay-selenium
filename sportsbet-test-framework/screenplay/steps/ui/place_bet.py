@@ -4,6 +4,7 @@ from screenplay.actions.ui import Click, Enter
 from screenplay.actor import Actor
 from screenplay.interfaces import Performable
 from screenplay.models import Selection
+from screenplay.models.match import Match
 from screenplay.ui import BetSlip, MatchList
 
 
@@ -12,13 +13,13 @@ class PlaceBet(Performable):
         self.match_id: str | None = None
         self.actions: list[Performable] = []
 
-    def on_match(self, match_id: str) -> PlaceBet:
-        self.match_id = match_id
+    def on_match(self, match: Match) -> PlaceBet:
+        self.match_id = match.id
         return self
 
     def with_selection(self, selection: Selection) -> PlaceBet:
         if self.match_id is None:
-            raise ValueError("PlaceBet needs a match first: use .on_match(match_id)")
+            raise ValueError("PlaceBet needs a match first: use .on_match(match)")
         self.actions.append(Click.on(MatchList.match(self.match_id).odds(selection)))
         return self
 

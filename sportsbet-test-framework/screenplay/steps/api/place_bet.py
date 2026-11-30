@@ -6,7 +6,7 @@ from config.endpoints import Endpoints
 from screenplay.actions.api import Post
 from screenplay.actor import Actor
 from screenplay.interfaces import Performable
-from screenplay.models import Selection
+from screenplay.models import Match, Selection
 
 
 class PlaceBet(Performable):
@@ -15,8 +15,8 @@ class PlaceBet(Performable):
         self.selection: Selection = Selection.HOME
         self.stake: float | None = None
 
-    def on_match(self, match_id: str) -> PlaceBet:
-        self.match_id = match_id
+    def on_match(self, match: Match) -> PlaceBet:
+        self.match_id = match.id
         return self
 
     def with_selection(self, selection: Selection) -> PlaceBet:

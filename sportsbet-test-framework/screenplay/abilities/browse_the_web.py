@@ -1,6 +1,10 @@
 from __future__ import annotations
 
-from selenium.common.exceptions import NoSuchElementException, StaleElementReferenceException
+from selenium.common.exceptions import (
+    NoSuchElementException,
+    StaleElementReferenceException,
+    TimeoutException,
+)
 from selenium.webdriver.remote.webdriver import WebDriver
 from selenium.webdriver.remote.webelement import WebElement
 from selenium.webdriver.support import expected_conditions as ec
@@ -22,6 +26,12 @@ class BrowseTheWeb(Ability):
             poll_frequency=polling,
             ignored_exceptions=(NoSuchElementException, StaleElementReferenceException),
         )
+        self.soft_wait = WebDriverWait(
+            driver,
+            timeout=2,
+            poll_frequency=polling,
+            ignored_exceptions=(NoSuchElementException, StaleElementReferenceException),
+        )
 
     @classmethod
     def using(cls, driver: WebDriver, base_url: str) -> BrowseTheWeb:
@@ -36,6 +46,12 @@ class BrowseTheWeb(Ability):
 
     def find(self, element: UIElement) -> WebElement:
         return self.wait.until(ec.visibility_of_element_located(element.locator))
+
+    def soft_find(self, element: UIElement) -> WebElement | None:
+        try:
+            return self.soft_wait.until(ec.visibility_of_element_located(element.locator))
+        except TimeoutException:
+            return None
 
     def find_clickable(self, element: UIElement) -> WebElement:
         return self.wait.until(ec.element_to_be_clickable(element.locator))

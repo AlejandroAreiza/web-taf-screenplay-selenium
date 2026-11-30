@@ -6,7 +6,7 @@ from screenplay.interfaces import Question
 from screenplay.ui import UIElement
 
 
-class TheText(Question):
+class TheText(Question[str]):
     def __init__(self, element: UIElement) -> None:
         self.element = element
 

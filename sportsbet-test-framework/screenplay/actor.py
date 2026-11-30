@@ -38,7 +38,7 @@ class Actor:
                 result = performable.perform(self)
         return result
 
-    def asks_for(self, question: Question) -> Any:
+    def asks_for[T](self, question: Question[T]) -> T:
         with allure.step(f"{self.name} asks for {question}"):
             return question.answered_by(self)
 
@@ -63,7 +63,7 @@ class Actor:
 
     def _compare(self, verb: str, actual: Question | Any, expected: Any) -> None:
         with allure.step(f"{self.name} {verb} {actual} is {expected}"):
-            if isinstance(actual, Question):  # ← this line comes back
+            if isinstance(actual, Question):
                 actual = FluentWait().until(
                     action=lambda: actual.answered_by(self),
                     condition=lambda answer: answer == expected,

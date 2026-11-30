@@ -11,6 +11,7 @@ class BetSlip:
     )
     ODDS = UIElement.by_css("the bet slip odds", f"{_SELECTION_CARD} + div > span")
     STAKE = UIElement.by_id("the stake input", "bet-slip-stake-input")
+    STAKE_WARNING = UIElement.by_css("the stake inline warning", ".stakeWarning > span:last-child")
     TOTAL_STAKE = UIElement.by_id("the total stake", "bet-slip-total-stake")
     POTENTIAL_PAYOUT = UIElement.by_id("the potential payout", "bet-slip-potential-payout")
     PLACE_BET_BUTTON = UIElement.by_id("the Place Bet button", "bet-slip-place-bet")

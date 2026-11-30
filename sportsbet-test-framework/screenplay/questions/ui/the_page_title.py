@@ -3,7 +3,7 @@ from screenplay.actor import Actor
 from screenplay.interfaces import Question
 
 
-class ThePageTitle(Question):
+class ThePageTitle(Question[str]):
     def __str__(self) -> str:
         return "the page title"
 

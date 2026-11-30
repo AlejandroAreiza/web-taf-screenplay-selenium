@@ -2,7 +2,8 @@ from http import HTTPStatus
 
 import pytest
 
-from screenplay.models import Selection
+from screenplay.actor import Actor
+from screenplay.models import Balance, Selection
 from screenplay.questions.api import TheBalance, TheMatches
 from screenplay.steps.api import PlaceBet, ResetBalance
 
@@ -35,26 +36,26 @@ class TestPlaceBet:
         ],
     )
     def test_verify_the_api_enforces_the_maximum_stake(
-        self, api_player, stake, expected_status, expected_payload
+        self, api_player: Actor, stake, expected_status, expected_payload
     ):
         # arrange
         selection = Selection.DRAW
         api_player.attempts_to(ResetBalance())
-        balance = api_player.asks_for(TheBalance())["balance"]
+        balance = api_player.asks_for(TheBalance()).balance
         match = api_player.asks_for(TheMatches().upcoming())[0]
         succeed = expected_status == HTTPStatus.OK
 
         # act
         response = api_player.attempts_to(
-            PlaceBet().on_match(match["id"]).with_selection(selection).with_stake(stake)
+            PlaceBet().on_match(match).with_selection(selection).with_stake(stake)
         )
 
         # assert
         if succeed:
-            odds = match["odds"][selection.key]
+            odds = getattr(match.odds, selection.key)
             balance -= stake
             expected_payload = expected_payload | {
-                "matchId": match["id"],
+                "matchId": match.id,
                 "selection": selection.value,
                 "odds": odds,
                 "payout": round(stake * odds, 2),
@@ -62,4 +63,4 @@ class TestPlaceBet:
             }
         api_player.asserts(response.status_code, expected_status)
         api_player.asserts_soft(response.json(), expected_payload)
-        api_player.asserts_soft(TheBalance(), {"balance": balance, "currency": "EUR"})
+        api_player.asserts_soft(TheBalance(), Balance(balance=balance, currency="EUR"))
