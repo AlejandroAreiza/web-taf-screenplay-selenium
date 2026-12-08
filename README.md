@@ -15,6 +15,11 @@ Read them in order:
 | 4 | [Strategy & Recommendations](strategy-and-recommendations/strategy-and-recommendations.md) | Why these 2 tests, what stays manual, how to scale |
 
 
-By Alejandro Areiza
-https://www.linkedin.com/in/alejandro-areiza/
+## Author
+
+**Alejandro Areiza**
 Senior SDET
+
+🌌 Code Explorer | 🚀 Tech Innovator | 🧠 Problem Solver. I'm Alex, a passionate Engineer on a mission to turn dreams into reality through code.
+
+[https://github.com/AlejandroAreiza](https://github.com/AlejandroAreiza)

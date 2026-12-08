@@ -28,6 +28,48 @@ flowchart LR
 | Step | A business step made of actions | `PlaceBet`, `ResetBalance` |
 | Question | Reads the system state | `TheText`, `IsEnabled`, `TheBalance`, `TheMatches` |
 
+### Bet Placement Flow
+
+How TC-01 (`test_place_a_valid_single_bet_on_an_upcoming_match`) runs through the layers:
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Pytest as pytest (conftest)
+    participant Test as Test
+    participant Player as Actor (player)
+    participant Api as CallAnApi
+    participant Web as BrowseTheWeb
+    participant App as SportBetApp
+
+    Pytest->>Web: driver fixture starts Chrome
+    Pytest->>Player: player fixture with BrowseTheWeb + CallAnApi
+    Player->>Api: ResetBalance
+    Api->>App: POST /api/reset-balance
+    Player->>Web: OpenWebPage.as_user(QA_USER_ID)
+    Web->>App: open /?user-id=...
+    Test->>Player: asks_for TheBalance, TheMatches.upcoming
+    Player->>Api: GET /api/balance, /api/matches
+    Api-->>Test: initial balance, first upcoming match
+    Test->>Player: PlaceBet.on_match(match).with_selection(HOME)
+    Player->>Web: Click odds button
+    Web->>App: selection added to bet slip
+    Test->>Player: PlaceBet.with_stake(100)
+    Player->>Web: Enter 100 into stake input
+    Test->>Player: PlaceBet.confirm()
+    Player->>Web: Click Place Bet
+    Web->>App: bet placed, receipt shown
+    Test->>Player: asserts_soft TheText of Receipt fields
+    Player->>Web: read text, poll up to 2s
+    Web-->>Player: match, stake, odds, payout
+    Test->>Player: Click Receipt Close
+    Test->>Player: asserts_soft Header balance = initial - stake
+    Pytest->>Player: hook raises one summary of failed asserts
+    Pytest->>Web: actor.exit() clears cookies, quit Chrome
+```
+
+Every `attempts_to`, `asks_for` and assert above is also an Allure step, so the report shows the same flow.
+
 ## Folder Structure
 
 ```
@@ -133,3 +175,14 @@ def test_place_a_valid_single_bet_on_an_upcoming_match(self, player):
 - **Locators:** ID first, then CSS, XPath only as a last resort: `UIElement.by_id(...)`, `UIElement.by_css(...)`, `UIElement.by_xpath(...)`. Every element has a readable name for the report.
 - **Waits:** no `sleep`. Selenium's fluent wait finds and clicks elements, and asserts on questions poll for up to 2 seconds until the value matches.
 - **Reporting:** every action, question and assert is an Allure step.
+
+---
+
+## Author
+
+**Alejandro Areiza**
+Senior SDET
+
+🌌 Code Explorer | 🚀 Tech Innovator | 🧠 Problem Solver. I'm Alex, a passionate Engineer on a mission to turn dreams into reality through code.
+
+[https://github.com/AlejandroAreiza](https://github.com/AlejandroAreiza)
