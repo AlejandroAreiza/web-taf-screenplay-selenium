@@ -175,3 +175,14 @@ def test_place_a_valid_single_bet_on_an_upcoming_match(self, player):
 - **Locators:** ID first, then CSS, XPath only as a last resort: `UIElement.by_id(...)`, `UIElement.by_css(...)`, `UIElement.by_xpath(...)`. Every element has a readable name for the report.
 - **Waits:** no `sleep`. Selenium's fluent wait finds and clicks elements, and asserts on questions poll for up to 2 seconds until the value matches.
 - **Reporting:** every action, question and assert is an Allure step.
+
+---
+
+## Author
+
+**Alejandro Areiza**
+Senior SDET
+
+🌌 Code Explorer | 🚀 Tech Innovator | 🧠 Problem Solver. I'm Alex, a passionate Engineer on a mission to turn dreams into reality through code.
+
+[https://github.com/AlejandroAreiza](https://github.com/AlejandroAreiza)
